@@ -1,7 +1,6 @@
 import {score} from '../bowling/ScoreCalculator';
 // hooks: show(状態を反映), roll(投球を再生)
 export function bindOnline($:(id:string)=>any,hooks:{show:(s:any,mine:boolean)=>void;roll:(v:number[])=>void}){
- let ws:WebSocket|null=null,you=0,next:any=null;
  const params=new URLSearchParams(location.search);const fromQuery=params.get('server');if(fromQuery){localStorage.setItem('bowling_ws_url',fromQuery);params.delete('server');const clean=location.pathname+(params.toString()?'?'+params.toString():'')+location.hash;history.replaceState(null,'',clean)}
  const configured=localStorage.getItem('bowling_ws_url')||'';
  const endpoint=configured?configured.replace(/^http:/,'ws:').replace(/^https:/,'wss:').replace(/\\/$/,''):`${location.protocol==='https:'?'wss':'ws'}://${location.host}`;
