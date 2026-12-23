@@ -8,7 +8,7 @@ import {score} from '../../client/src/bowling/ScoreCalculator';
 
 await R.init();
 const root=path.resolve('dist'),types:any={'.js':'text/javascript','.css':'text/css','.html':'text/html; charset=utf-8','.png':'image/png'};
-const server=http.createServer((q,s)=>{let f=path.join(root,q.url!.split('?')[0]);if(!f.startsWith(root)||!fs.existsSync(f)||fs.statSync(f).isDirectory())f=path.join(root,'index.html');
+const server=http.createServer((q,s)=>{const pathname=(q.url||'/').split('?')[0];if(pathname==='/healthz'){s.writeHead(200,{'content-type':'application/json; charset=utf-8'});s.end(JSON.stringify({ok:true,service:'3d-bowling-online',maxPlayers:8}));return}let f=path.join(root,pathname);if(!f.startsWith(root)||!fs.existsSync(f)||fs.statSync(f).isDirectory())f=path.join(root,'index.html');
  s.writeHead(200,{'content-type':types[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(s)});
 const rooms=new Map<string,any>();
 const send=(ws:WebSocket,m:any)=>ws.readyState===1&&ws.send(JSON.stringify(m));
@@ -42,4 +42,4 @@ new WebSocketServer({server,path:'/ws',maxPayload:1024}).on('connection',ws=>{
   else if(!room.sim)lobby(room);
   if(!room.players.length)rooms.delete(room.code)});
 });
-server.listen(Number(process.env.PORT)||8080,()=>console.log('http://localhost:'+(Number(process.env.PORT)||8080)));
+server.listen(Number(process.env.PORT)||8080,'0.0.0.0',()=>console.log('3D BOWLING online server listening on '+(Number(process.env.PORT)||8080)));
