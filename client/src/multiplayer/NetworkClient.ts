@@ -16,7 +16,7 @@ export function bindOnline($:(id:string)=>any,hooks:{show:(s:any,mine:boolean)=>
    if(u.protocol==='http:')u.protocol='ws:';
    if(u.protocol==='https:')u.protocol='wss:';
    if(u.protocol!=='ws:'&&u.protocol!=='wss:')return 'wss://threed-bowling-online.onrender.com';
-   return u.toString().replace(/\\/+$/,'');
+   return u.toString().replace(/\/+$/,'');
   }catch{return 'wss://threed-bowling-online.onrender.com'}
  })();
  let ws:WebSocket|null=null,you=0,next:any=null;
