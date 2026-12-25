@@ -165,9 +165,10 @@ export class BowlerAvatar {
     ellipsoid(this.group, [.035, .04, .012], 0xd4aa55, [0, .665, -.15]);
 
     this.group.traverse((object) => {
-      if ((object as T.Mesh).isMesh) {
-        object.castShadow = true;
-        object.receiveShadow = true;
+      const mesh = object as T.Mesh;
+      if (mesh.isMesh) {
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
       }
     });
   }
