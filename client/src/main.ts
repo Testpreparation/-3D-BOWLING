@@ -1,6 +1,6 @@
 import R from '@dimforge/rapier3d-compat';
 import './ui/style.css';
-import {S,ball,pinMeshes,guide,showWalls,setPins,cancelSet,swing,cancelSwing,returnBall,drawScore,V,v,setTick} from './three/Scene';
+import {S,ball,pinMeshes,guide,showWalls,setPins,cancelSet,swing,cancelSwing,returnBall,drawScore,V,v,setTick,setPlayerAvatarMotion} from './three/Scene';
 import {createSim} from './physics/PhysicsWorld';
 import {bindSteps} from './ui/steps';
 import {bindScreens,sheet} from './ui/screens';
@@ -22,7 +22,7 @@ function announce(){const p=players[cur],multi=players.length>1;$('turn').hidden
  if(cur!==lastCur){lastCur=cur;$('turnbig').textContent=text;$('turnbig').className=p.team;$('turnbig').hidden=false;clearTimeout(turnT);turnT=setTimeout(()=>{$('turnbig').hidden=true},2000)}}
 function board(){const s=score(rolls);announce();drawScore(players.map(x=>({name:(x.team?x.team+' ':'')+x.name,...score(x.rolls,x.flags)})),cur);$('sb').innerHTML=sheet(players,cur);return s}
 const view=n=>document.querySelector<HTMLElement>(`[data-v=${n}]`).click();
-function launch(v:number[]){cancelSet();clearTimeout(retT);document.body.classList.remove('returning');clearTimeout(backT);backT=0;back=false;state='swing';V.aim=aim;view('aim');go.disabled=true;go.textContent='投球モーション';
+function launch(v:number[]){cancelSet();clearTimeout(retT);document.body.classList.remove('returning');clearTimeout(backT);backT=0;back=false;state='swing';setPlayerAvatarMotion('throw');setTimeout(()=>setPlayerAvatarMotion('idle'),1100);V.aim=aim;view('aim');go.disabled=true;go.textContent='投球モーション';
  swing(v[0],()=>{if(state!=='swing')return;sim.throwBall(v[0],v[1],v[2],v[3]);state='roll';acc=0;landed=gutted=false;go.textContent='投球中'})}
 // かべよけモード: [ピン番号(0=先頭), 壁[x, z, 半幅]]
 const STAGES:[number[],number[][]][]=[[[0],[]],[[9],[]],[[6],[]],[[0],[[0,-10,.15]]],[[4],[[0,-9,.17]]],[[6],[[-.3,-12,.2]]],[[9],[[.3,-12,.2]]],[[0],[[0,-13,.22]]],[[0,1,2],[[0,-7,.14]]],[[3],[[-.3,-9,.2],[.2,-14,.15]]],
