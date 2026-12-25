@@ -6,18 +6,18 @@ const stage = document.querySelector<HTMLElement>('#stage')!;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x202733);
 const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-camera.position.set(0, 2.05, 6.6);
+camera.position.set(0, 2.05, 8.6);
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.outputEncoding = THREE.sRGBEncoding;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.12;
 stage.appendChild(renderer.domElement);
 
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.target.set(0, 1.05, 0);
+controls.target.set(0, 1.05, 2);
 controls.enableDamping = true;
 controls.dampingFactor = .07;
 controls.minDistance = 3.6;
@@ -31,9 +31,9 @@ const fill = new THREE.DirectionalLight(0x9bbcff, 1.15); fill.position.set(4, 3,
 const rim = new THREE.PointLight(0xd7a84e, 18, 8); rim.position.set(0, 3.4, -2.5); scene.add(rim);
 
 const floor = new THREE.Mesh(new THREE.CircleGeometry(3.1, 64), new THREE.MeshStandardMaterial({color:0x303a48,roughness:.86}));
-floor.rotation.x = -Math.PI/2; floor.position.y = -.02; floor.receiveShadow = true; scene.add(floor);
+floor.rotation.x = -Math.PI/2; floor.position.y = -.02; floor.position.z = 2; floor.receiveShadow = true; scene.add(floor);
 const ring = new THREE.Mesh(new THREE.TorusGeometry(1.05,.012,8,96), new THREE.MeshBasicMaterial({color:0x66788d,transparent:true,opacity:.45}));
-ring.rotation.x = Math.PI/2; ring.position.y = .005; scene.add(ring);
+ring.rotation.x = Math.PI/2; ring.position.y = .005; ring.position.z = 2; scene.add(ring);
 
 let style: AvatarStyle = {gender:'male',hairStyle:'short'};
 let avatar = createBowlerAvatar(style);
@@ -76,11 +76,11 @@ document.querySelectorAll<HTMLButtonElement>('[data-motion]').forEach(btn => btn
 document.querySelectorAll<HTMLButtonElement>('[data-view]').forEach(btn => btn.addEventListener('click', () => {
   const view = btn.dataset.view;
   const positions: Record<string, THREE.Vector3> = {
-    front: new THREE.Vector3(0,2.05,6.6),
-    side: new THREE.Vector3(6.6,2.05,0),
-    back: new THREE.Vector3(0,2.05,-6.6)
+    front: new THREE.Vector3(0,2.05,8.6),
+    side: new THREE.Vector3(6.6,2.05,2),
+    back: new THREE.Vector3(0,2.05,-4.6)
   };
-  camera.position.copy(positions[view!]); controls.target.set(0,1.05,0); controls.update();
+  camera.position.copy(positions[view!]); controls.target.set(0,1.05,2); controls.update();
   document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b === btn));
 }));
 function animate() {
