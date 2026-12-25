@@ -36,7 +36,7 @@ for(let i=-3;i<=3;i++){const a=add(new T.CircleGeometry(.035,3),mk,i*.135,.002,-
 // ピンセッター周辺と背面
 box(15,3.5,.2,mat(0x14233b,.7),0,1.45,END-.5);
 box(15,.04,.02,mat(0,1,0,{emissive:0xe8b04a}),0,.66,END-.39);
-box(2,.65,.1,mat(0xffffff,1,0,{emissive:0xffffff,emissiveMap:canvasTex(512,160,(g,w,h)=>{g.fillStyle='#0d2a4d';g.fillRect(0,0,w,h);g.fillStyle='#f3efe6';g.font='bold 62px sans-serif';g.textAlign='center';g.fillText('STANDARD BOWLING',w/2,102)})}),0,1.45,END-.35);
+box(2,.65,.1,mat(0xffffff,1,0,{emissive:0xffffff,emissiveMap:canvasTex(512,160,(g,w,h)=>{g.fillStyle='#0d2a4d';g.fillRect(0,0,w,h);g.fillStyle='#f3efe6';g.font='bold 62px sans-serif';g.textAlign='center';g.fillText('STRIKE X',w/2,102)})}),0,1.45,END-.35);
 box(15,.05,34,mat(0x111c2e,.9),0,-.14,-8);
 
 // ピン（高さ38.1cm、最大径12.1cm）
@@ -95,14 +95,18 @@ const balls=[0xc3141c,0x13804a,0x111114,0x6a1fa8,0xd97a12].map(c=>mat(c,.12,.2))
 const sh=new T.Shape();sh.moveTo(-.19,0);sh.lineTo(-.19,.4);sh.quadraticCurveTo(-.19,.6,0,.6);sh.quadraticCurveTo(.19,.6,.19,.4);sh.lineTo(.19,0);
 const hole=new T.Path();hole.absarc(0,.388,.14,0,Math.PI*2,true);sh.holes.push(hole);
 const hoodGeo=new T.ExtrudeGeometry(sh,{depth:.6,bevelEnabled:true,bevelSize:.008,bevelThickness:.012,bevelSegments:3,curveSegments:48});
+// レールの根元の金具
+const trim_=mat(0xe6ebf2,.12,1);
 const bar=(x:number,y:number,z0:number,z1:number,r:number)=>{const m=add(new T.CylinderGeometry(r,r,z1-z0,12),dark,x,y,(z0+z1)/2);m.rotation.x=Math.PI/2};
 for(const x of[-2.925,-.975,.975,2.925]){
  const h=add(hoodGeo,hoodMat,x,0,.26);h.castShadow=true;
  const tube=add(new T.CylinderGeometry(.138,.138,.6,48,1,true),new T.MeshStandardMaterial({color:0x0a0a10,roughness:.8,side:T.BackSide}),x,.388,.57);tube.rotation.x=Math.PI/2;add(new T.CircleGeometry(.138,48),dark,x,.388,.272);
  box(.16,.03,.015,redMat,x,.56,.875);
- for(const s of[-1,1]){bar(x+s*.09,.3,.7,2.5,.016);bar(x+s*.16,.43,.82,2.45,.011);box(.02,.14,.02,dark,x+s*.125,.36,2.45)}
- box(.3,.05,.05,dark,x,.36,2.53);box(.06,.3,.06,chrome,x,.14,2.2);box(.3,.03,.24,dark,x,.015,2.2);
- (x===.975?[2.17,2.39]:[1.3,1.62,2.17,2.39]).forEach((z,i)=>{add(ballGeo,balls[(i+Math.round(x+3))%5],x,.388,z).castShadow=true});
+ // レールは口の内側(半径.138)から出る。下2本が球を支え、上2本はガイド
+ for(const s of[-1,1]){bar(x+s*.085,.274,.875,2.5,.014);bar(x+s*.138,.355,.875,2.47,.008);box(.016,.11,.016,dark,x+s*.138,.31,2.47);
+  for(const[dx,dy,r]of[[.085,.274,.022],[.138,.355,.015]] as number[][]){const c=add(new T.CylinderGeometry(r,r,.022,20),trim_,x+s*dx,dy,.884);c.rotation.x=Math.PI/2}}
+ box(.27,.09,.045,dark,x,.355,2.52);box(.06,.25,.06,chrome,x,.125,2.2);box(.3,.03,.24,dark,x,.015,2.2);
+ (x===.975?[2.17,2.39]:[1.3,1.62,2.17,2.39]).forEach((z,i)=>{add(ballGeo,balls[(i+Math.round(x+3))%5],x,.362,z).castShadow=true});
 }
 // 角を丸めた箱
 const rbox=(w:number,h:number,d:number,m:any,x:number,y:number,z:number)=>{const b=Math.min(w,h,d)*.22,s=new T.Shape(),a=w/2-b,c=h/2-b;s.moveTo(-a,-c);s.lineTo(a,-c);s.lineTo(a,c);s.lineTo(-a,c);const g=new T.ExtrudeGeometry(s,{depth:d-2*b,bevelThickness:b,bevelSize:b,bevelSegments:5});g.translate(0,0,-(d-2*b)/2);return add(g,m,x,y,z)};
@@ -148,7 +152,7 @@ for(const[x,z,c]of[[-4,-16,0xff3fd0],[4,-16,0x6a4bff],[-4,-5,0x6a4bff],[4,-5,0xf
 const retBall=ball.clone();retBall.visible=false;S.add(retBall);let retRun=0;const AIM=[[0,1.36,3.05],[0,.15,-5],42],look_=(n:string)=>(document.querySelector(`[data-v=${n}]`) as HTMLElement).click();
 export function returnBall(){const id=++retRun,t0=performance.now();retBall.material=ball.material;retBall.visible=false;document.body.classList.add('returning');look_('ret');
  const roll=(now:number)=>{if(id!==retRun)return;const t=(now-t0)/1000-.6;
-  if(t>=0){const k=Math.min(1,t/2.2),z=.75+1.19*(1-(1-k)*(1-k));retBall.visible=true;retBall.position.set(.975,.388,z);retBall.rotation.x=(z-.75)/.109}
+  if(t>=0){const k=Math.min(1,t/2.2),z=.75+1.19*(1-(1-k)*(1-k));retBall.visible=true;retBall.position.set(.975,.362,z);retBall.rotation.x=(z-.75)/.109}
   if(t<2.6)requestAnimationFrame(roll);else{document.body.classList.remove('returning');V.aim=AIM;if(!document.body.classList.contains('home'))look_('aim')}};
  requestAnimationFrame(roll)}
 // 他のレーンの投球: 転がって当たった時にピンが倒れ、音が鳴る
@@ -158,15 +162,15 @@ const lanePins=(k:number,fall:boolean)=>{let i=(k<0?k+3:k+2)*10;for(let row=0;ro
   dm.position.set(k*LP+(j-row/2)*.3048+(down?(Math.random()-.5)*.3:0),down?.06:0,HEAD-row*.264-(down?Math.random()*.25:0));dm.rotation.set(down?-1.3-Math.random()*.4:0,0,down?(Math.random()-.5)*2:0);dm.updateMatrix();deco.setMatrixAt(i++,dm.matrix)}
  deco.instanceMatrix.needsUpdate=true};
 const busy:any={};
-function farThrow(){const k=[-3,-2,-1,1,2,3][Math.floor(Math.random()*6)];if(busy[k]||document.hidden)return;busy[k]=true;
+function farThrow(){if(document.body.dataset.q==='0')return;const k=[-3,-2,-1,1,2,3][Math.floor(Math.random()*6)];if(busy[k]||document.hidden)return;busy[k]=true;
  const b=add(ballGeo,balls[Math.floor(Math.random()*5)],k*LP,.108,0),x0=(Math.random()-.5)*.5,x1=(Math.random()-.5)*.35,dur=2.3+Math.random()*.9,t0=performance.now();
  const roll=(now:number):any=>{const u=Math.min(1,(now-t0)/1000/dur);b.position.set(k*LP+x0+(x1-x0)*u*u,.108,-.1+(HEAD+.15)*u);b.rotation.x=b.position.z/.108;
   if(u<1)return requestAnimationFrame(roll);S.remove(b);lanePins(k,true);if(farHit)farHit();setTimeout(()=>{lanePins(k,false);busy[k]=false},3000)};
  requestAnimationFrame(roll)}
 setInterval(()=>{if(Math.random()<.45)farThrow()},1600);setTimeout(farThrow,800);
 // 動くモニター広告
-const ADS=['STRIKE CHANCE!','DRINK BAR OPEN','SHOES RENTAL','3D BOWLING CUP','HAPPY HOUR','NICE SPARE!','JOIN THE LEAGUE'];
-setInterval(()=>{if(document.hidden)return;const s=performance.now()/1000;screens.forEach((t,i)=>{const g=(t.image as HTMLCanvasElement).getContext('2d'),n=Math.floor(s/5+i),hue=(n*67+s*25)%360;
+const ADS=['STRIKE CHANCE!','DRINK BAR OPEN','SHOES RENTAL','STRIKE X CUP','HAPPY HOUR','NICE SPARE!','JOIN THE LEAGUE'];
+setInterval(()=>{if(document.hidden||document.body.dataset.q==='0')return;const s=performance.now()/1000;screens.forEach((t,i)=>{const g=(t.image as HTMLCanvasElement).getContext('2d'),n=Math.floor(s/5+i),hue=(n*67+s*25)%360;
  const gr=g.createLinearGradient(0,0,256,128);gr.addColorStop(0,`hsl(${hue},90%,58%)`);gr.addColorStop(1,`hsl(${hue+80},85%,32%)`);g.fillStyle=gr;g.fillRect(0,0,256,128);
  g.fillStyle='rgba(255,255,255,.3)';for(let j=0;j<8;j++){g.beginPath();g.arc((j*43+s*(20+j*5))%300-20,(j*37)%128,5+j*2,0,7);g.fill()}
  g.fillStyle='#fff';g.font='italic 900 34px sans-serif';g.textBaseline='middle';const text=ADS[n%ADS.length];g.fillText(text,256-((s*70+i*90)%(g.measureText(text).width+256)),64);t.needsUpdate=true})},120);
@@ -176,7 +180,7 @@ for(let z=-3;z>-18;z-=5){const l=new T.PointLight(0xc88bff,.45,7);l.position.set
 
 // ---- 高品質化 ----
 // ボール: ロゴと指穴の縁
-{const t=(ball.material as any).map,g=(t.image as HTMLCanvasElement).getContext('2d');g.textAlign='center';g.fillStyle='#e8c15a';g.font='italic 900 46px sans-serif';g.fillText('3D BOWLING',256,215);g.font='bold 26px sans-serif';g.fillText('PRO SERIES  15',256,250);
+{const t=(ball.material as any).map,g=(t.image as HTMLCanvasElement).getContext('2d');g.textAlign='center';g.fillStyle='#e8c15a';g.font='italic 900 46px sans-serif';g.fillText('STRIKE X',256,215);g.font='bold 26px sans-serif';g.fillText('PRO SERIES  15',256,250);
  g.strokeStyle='#e8c15a';g.lineWidth=4;g.strokeRect(150,166,212,104);t.needsUpdate=true;
  const rim=mat(0xc9d2de,.15,.9);ball.children.slice().forEach((h:any)=>h.add(new T.Mesh(new T.TorusGeometry(.0142,.0018,10,32),rim)))}
 // 返却装置: メッキの縁、通気口、台座
@@ -189,6 +193,25 @@ const gold=mat(0xd8a84a,.2,.9);
 for(const cx of[-4.6,-1.55,1.55,4.6])for(const s of[-1,1]){const x=cx+s*.85;
  box(.012,.014,1.36,gold,x-s*.268,.45,6.3);box(.012,.014,1.36,gold,x+s*.27,.965,6.3);
  for(const dx of[-.2,.2])for(const dz of[-.6,.6])add(new T.CylinderGeometry(.022,.015,.07,12),trim,x+dx,.02,6.3+dz)}
+// 返却装置の細部: 口の内側の縁、上面の送風口、操作ボタン、レールの支え
+const rub=mat(0x050507,.9),led=mat(0x000000,1,0,{emissive:0x35d0ff});
+for(const x of[-2.925,-.975,.975,2.925]){
+ add(new T.TorusGeometry(.136,.006,10,64),rub,x,.388,.872);
+ add(new T.CylinderGeometry(.085,.095,.02,40),vent,x,.598,.55);
+ for(let i=-3;i<=3;i++)box(Math.sqrt(1-(i/4)**2)*.15,.006,.008,trim,x,.611,.55+i*.022);
+ for(const[dx,c]of[[-.05,led],[0,trim],[.05,redMat]] as [number,any][]){const b=add(new T.CylinderGeometry(.012,.012,.012,16),c,x+dx,.6,.8)}
+ for(const z of[1.25,1.75,2.2]){box(.29,.014,.03,dark,x,.253,z);for(const s of[-1,1])box(.012,.11,.014,dark,x+s*.138,.305,z)}
+ box(.06,.25,.06,chrome,x,.125,1.25);box(.22,.02,.16,dark,x,.01,1.25);
+}
+// ピット奥のカーテン
+const curtain=mat(0x0c0a14,.95),fold=new T.CylinderGeometry(.04,.04,.55,10);
+const cur=new T.InstancedMesh(fold,curtain,7*16);S.add(cur);{const o=new T.Object3D();let n=0;for(let k=-3;k<=3;k++)for(let i=0;i<16;i++){o.position.set(k*LP+(i-7.5)*.07,.27,END-.34+(i%2)*.025);o.updateMatrix();cur.setMatrixAt(n++,o.matrix)}}
+// 席の後ろのスコア端末と、テーブルの飲み物
+const screen=mat(0x000000,.2,0,{emissive:0x2a6cff});
+for(const x of[-3.1,0,3.1]){box(.36,.03,.3,dark,x,.015,5);add(new T.CylinderGeometry(.03,.045,.9,20),chrome,x,.46,5);
+ const m=add(new T.BoxGeometry(.46,.3,.035),dark,x,1,5);m.rotation.x=-.3;add(new T.PlaneGeometry(.41,.25),screen,0,0,.019,m)}
+for(const cx of[-4.6,-1.55,1.55,4.6])for(const[dx,dz,c]of[[-.16,-.2,0xc3141c],[.14,.18,0xe8a21a]]){
+ add(new T.CylinderGeometry(.04,.032,.11,20),gloss(c),cx+dx,.63,6.3+dz);const s=add(new T.CylinderGeometry(.004,.004,.1,8),trim,cx+dx+.012,.72,6.3+dz);s.rotation.z=-.25}
 // 会場の映り込み: 一度だけ周囲を撮影して光沢面に使う
 {const rt=new T.WebGLCubeRenderTarget(256);const cube=new T.CubeCamera(.1,60,rt);cube.position.set(0,.7,-7);ball.visible=false;cube.update(R,S);ball.visible=true;
  const refl=new T.PMREMGenerator(R).fromCubemap(rt.texture).texture;
@@ -205,11 +228,28 @@ export function setPins(list:any[]){cancelSet();const id=setRun,t0=performance.n
   setList.forEach(([m,y])=>{m.visible=t>.95;m.position.y=y+.75*lift});deck.position.y=.43+.75*(t<2.2?lift:ease((t-2.2)/.5));
   if(t<2.7)requestAnimationFrame(step);else cancelSet()};
  requestAnimationFrame(step)}
+// 投球: ボールを後ろに引き、低く振り出して少し浮いた位置で放す
+let swingId=0;
+export function cancelSwing(){swingId++}
+export function swing(x:number,done:()=>void){cancelSwing();const id=swingId,t0=performance.now();
+ const step=(now:number):any=>{if(id!==swingId)return;const t=(now-t0)/1000;
+  if(t<.55){const k=ease(t/.55);ball.position.set(x,.55+.3*k,1+.75*k)}
+  else{const k=Math.pow(Math.min(1,(t-.55)/.45),1.7),m=1-k;ball.position.set(x,m*m*.85+2*m*k*.02+k*k*.34,m*m*1.75+2*m*k*1.15+k*k*.35)}
+  ball.rotation.x=-t*3;if(t<1)requestAnimationFrame(step);else done()};
+ requestAnimationFrame(step)}
+
+const wallTex=canvasTex(128,64,(g,w,h)=>{g.fillStyle='#f4f1ea';g.fillRect(0,0,w,h);g.fillStyle='#d9342b';for(let x=-h;x<w;x+=36){g.beginPath();g.moveTo(x,h);g.lineTo(x+18,h);g.lineTo(x+18+h,0);g.lineTo(x+h,0);g.fill()}});
+const wallGroup=new T.Group();S.add(wallGroup);
+export function showWalls(list:number[][]){wallGroup.children.slice().forEach((o:any)=>{wallGroup.remove(o);o.geometry.dispose()});const m=mat(0xffffff,.35,0,{map:wallTex,emissive:0x333333});
+ list.forEach(([x,z,w])=>{const o=add(new T.BoxGeometry(w,.3,.08),m,x,.15,z,wallGroup);o.castShadow=true})}
+// 画質4段階: 軽量 / 標準 / 高 / 最高
+export function setQuality(n:number){qual=n;document.body.dataset.q=String(n);S.traverse((l:any)=>{if(l.isSpotLight){l.castShadow=n>=2;const s=n>=3?2048:1024;if(l.shadow.mapSize.x!==s){l.shadow.mapSize.set(s,s);if(l.shadow.map){l.shadow.map.dispose();l.shadow.map=null}}}if(l.isPointLight)l.visible=n>=1});resize()}
 // カメラ: [位置, 注視点, 横画面の画角]
 export const V={aim:[[0,1.36,3.05],[0,.15,-5],42],ret:[[.25,1.2,3.1],[.95,.3,1.2],44],pins:[[0,.9,HEAD+2.3],[0,.12,HEAD-.4],38],home:[[2.4,3,9.2],[-1.2,-.3,.5],60],side:[[4.5,2.8,3.5],[-.5,0,-10],55]};
 export let v='aim',yaw=0,pitch=0,zoom=1,high=true;
 const pos=new T.Vector3(...V.aim[0] as number[]),look=new T.Vector3(...V.aim[1] as number[]);
-function resize(){const W=innerWidth,H=innerHeight;R.setPixelRatio(high?Math.min(devicePixelRatio,2):1);R.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix()}
+let qual=2;
+function resize(){const W=innerWidth,H=innerHeight;R.setPixelRatio([.7,1,Math.min(devicePixelRatio,1.5),Math.min(devicePixelRatio,2)][qual]);R.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix()}
 addEventListener('resize',resize);addEventListener('load',resize);resize();
 document.querySelectorAll('[data-v]').forEach(b=>(b as HTMLElement).onclick=()=>{v=(b as HTMLElement).dataset.v;yaw=pitch=0;zoom=1;document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
 const q=document.getElementById('q');q.onclick=()=>{high=!high;q.setAttribute('aria-pressed',String(high));S.traverse(o=>{if((o as any).isSpotLight)o.castShadow=high});resize()};

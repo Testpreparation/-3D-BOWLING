@@ -13,8 +13,8 @@ const server=http.createServer((q,s)=>{const pathname=(q.url||'/').split('?')[0]
 const rooms=new Map<string,any>();
 const send=(ws:WebSocket,m:any)=>ws.readyState===1&&ws.send(JSON.stringify(m));
 const all=(room:any,m:any)=>room.players.forEach((p:any)=>send(p.ws,m));
-const lobby=(room:any)=>room.players.forEach((p:any,i:number)=>send(p.ws,{t:'room',code:room.code,names:room.players.map((x:any)=>x.name),you:i}));
-const state=(room:any)=>({names:room.players.map((p:any)=>p.name),rolls:room.players.map((p:any)=>p.rolls),flags:room.players.map((p:any)=>p.flags),cur:room.cur,pins:room.sim.save(),over:room.over});
+const lobby=(room:any)=>room.players.forEach((p:any,i:number)=>send(p.ws,{t:'room',code:room.code,names:room.players.map((x:any)=>x.name),teams:room.players.map((x:any)=>x.team),mode:!!room.teamMode,you:i}));
+const state=(room:any)=>({names:room.players.map((p:any)=>p.name),teams:room.players.map((p:any)=>room.teamMode?p.team:''),rolls:room.players.map((p:any)=>p.rolls),flags:room.players.map((p:any)=>p.flags),cur:room.cur,pins:room.sim.save(),over:room.over});
 const limits=[[-.45,.45],[-3,3],[5,10],[-1,1]];
 new WebSocketServer({server,path:'/ws',maxPayload:1024}).on('connection',ws=>{
  let room:any=null,me:any=null;
@@ -24,9 +24,12 @@ new WebSocketServer({server,path:'/ws',maxPayload:1024}).on('connection',ws=>{
    let target=rooms.get(String(m.code));
    if(m.t==='create'){let code;do code=String(Math.floor(1000+Math.random()*9000));while(rooms.has(code));target={code,players:[],cur:0,over:false,busy:false,sim:null};rooms.set(code,target)}
    if(!target||target.sim||target.players.length>=8)return send(ws,{t:'err',text:'参加できないルームです'});
-   room=target;me={ws,name:String(m.name||'PLAYER').slice(0,10),rolls:[],flags:[]};room.players.push(me);lobby(room);
+   room=target;me={ws,name:String(m.name||'PLAYER').slice(0,10),rolls:[],flags:[],team:room.players.length%2?'B':'A'};room.players.push(me);lobby(room);
+  }else if(m.t==='team'&&room&&!room.sim&&room.players[0]===me){const p=room.players[m.i];if(p){p.team=p.team==='A'?'B':'A';lobby(room)}
+  }else if(m.t==='mode'&&room&&!room.sim&&room.players[0]===me){room.teamMode=!!m.on;lobby(room);
   }else if(m.t==='start'&&room&&!room.sim&&room.players[0]===me&&room.players.length>1){
-   room.sim=createSim(R);all(room,{t:'state',...state(room)});
+   if(room.teamMode){const a=room.players.filter((p:any)=>p.team==='A'),b=room.players.filter((p:any)=>p.team!=='A');room.players=[];while(a.length||b.length){if(a.length)room.players.push(a.shift());if(b.length)room.players.push(b.shift())}}
+   room.sim=createSim(R);room.players.forEach((p:any,i:number)=>send(p.ws,{t:'state',...state(room),you:i}));
   }else if(m.t==='throw'&&room?.sim){
    const v=m.v;
    if(room.busy||room.over||room.players[room.cur]!==me||!Array.isArray(v)||v.length!==4||!v.every((n:any,i:number)=>Number.isFinite(n)&&n>=limits[i][0]&&n<=limits[i][1]))return;

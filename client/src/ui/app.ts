@@ -1,3 +1,5 @@
+import {bindBgm} from './bgm';
+import {bindFx} from './fx';
 import {setFarHit} from '../three/Scene';
 import {cfg} from './settings';
 export function bindApp($:(id:string)=>any){
@@ -32,10 +34,16 @@ export function bindApp($:(id:string)=>any){
  setInterval(()=>{const live=ac&&on&&cfg.amb&&!document.hidden;
   if(!live){if(hum){hum.stop();hum=null}return}
   if(!hum){const rate=ac.sampleRate,b=ac.createBuffer(1,rate*4,rate),d=b.getChannelData(0);let last=0;for(let i=0;i<d.length;i++){last=(last+.02*(Math.random()*2-1))/1.02;d[i]=last*3.5}
-   hum=ac.createBufferSource();const f=ac.createBiquadFilter(),g=ac.createGain();hum.buffer=b;hum.loop=true;f.type='lowpass';f.frequency.value=520;g.gain.value=.09;hum.connect(f);f.connect(g);g.connect(out);hum.start()}
+   hum=ac.createBufferSource();const f=ac.createBiquadFilter(),g=ac.createGain();hum.buffer=b;hum.loop=true;f.type='lowpass';f.frequency.value=520;g.gain.value=.035;hum.connect(f);f.connect(g);g.connect(out);hum.start()}
  },1000);
- const far=()=>{if(!(ac&&on&&cfg.amb&&buf.pins&&!document.hidden))return;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=buf.pins;s.playbackRate.value=.85+Math.random()*.3;f.type='lowpass';f.frequency.value=900+Math.random()*900;g.gain.value=.06+Math.random()*.07;s.connect(f);f.connect(g);g.connect(out);s.start()};
+ const far=()=>{if(!(ac&&on&&cfg.amb&&buf.pins&&!document.hidden))return;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=buf.pins;s.playbackRate.value=.85+Math.random()*.3;f.type='lowpass';f.frequency.value=900+Math.random()*900;g.gain.value=.028+Math.random()*.035;s.connect(f);f.connect(g);g.connect(out);s.start()};
  setFarHit(far);
+ // 着地の「ドン」と、ガターに落ちた時の「ガコン」
+ document.addEventListener('bowl',(e:any)=>{if(!audio())return;
+  if(e.detail==='land'){voice(72,0,.8,.22);voice(128,0,.4,.12);noise(.07,420,.9)}
+  else{voice(165,0,.6,.3);voice(247,.015,.3,.22);noise(.09,850,1);noise(.07,620,.7,.13);noise(.06,540,.45,.25);noise(.05,480,.25,.36)}});
+ bindFx($,()=>audio()&&[ac,out]);
+ bindBgm(()=>ac&&on&&out&&[ac,out]);
  const quiet=()=>{if(roll){roll.stop();roll=null}};
  addEventListener('pointerdown',()=>{audio();load()});addEventListener('keydown',audio);
  $('snd').onclick=()=>{on=!on;save('bowl-sound',on?'1':'0');if(!on)quiet();label()};
@@ -45,9 +53,9 @@ export function bindApp($:(id:string)=>any){
   if($('go').textContent==='投球中'){hit=false;if(cfg.roll&&audio())roll=play('roll',true)||rumble();return}
   quiet();const all=[...document.querySelectorAll('#sb i')].map(e=>(e as HTMLElement).dataset.m),x=all.filter(m=>m==='X').length,n=x+all.filter(m=>m==='/').length;
   if(n>marks){const k=x>strikes;$('banner').textContent=k?'STRIKE!':'SPARE!';$('banner').hidden=!cfg.banner;setTimeout(()=>{$('banner').hidden=true},3000);
-   if(cfg.fan&&audio()&&!play(k?'strike':'spare'))(k?[523,659,784,1047]:[523,784]).forEach((f,i)=>{voice(f,i*.11,.25,.7);voice(f*2,i*.11,.08,.5)})}
+   if(cfg.fan&&audio()&&!play(k?'strike':'spare'))void 0}
   marks=n;strikes=x;
-  if($('go').textContent==='新しいゲーム'){const t=JSON.parse($('sb').dataset.rank)[0].t;if(t>best&&!cfg.bumper){best=t;save('bowl-best',t)}label()}
+  if($('go').textContent==='新しいゲーム'){const t=JSON.parse($('sb').dataset.rank).find((p:any)=>!p.n.startsWith('CPU ')).t;if(t>best&&!cfg.bumper){best=t;save('bowl-best',t)}label()}
  }).observe($('go'),{childList:true});
  label();cfg.resetBest=()=>{best=0;save('bowl-best',0);label()};
  // n: いま動いているピンの本数。1〜4本は「コン」と1本ずつ、5本以上は録音の衝突音

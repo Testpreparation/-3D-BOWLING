@@ -128,3 +128,134 @@ body,button,input,select{font-family:"Zen Kaku Gothic New",system-ui,sans-serif}
 .sheet tr:first-child th{background:#1c1c1c}.sheet th,.sheet td,.sheet i{border-color:#4a4a4a}#step{border-color:#3a3a3a}
 #pad{border-color:#fff;background:linear-gradient(to top,rgba(255,255,255,.75) var(--p,0%),transparent var(--p,0%)),#000}#pad b{background:#fff;box-shadow:0 3px 10px rgba(255,255,255,.25)}#dots i{background:#444}#dots i.on{background:#fff}
 #banner{color:#fff;text-shadow:0 4px 18px #000}
+#turn{position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:5;background:var(--panel);padding:6px 18px;font-weight:900;border-bottom:3px solid #fff;white-space:nowrap}
+#turnbig{position:fixed;top:30%;left:0;right:0;z-index:8;text-align:center;pointer-events:none;background:rgba(0,0,0,.85);padding:16px;font-size:clamp(28px,7vw,56px);font-weight:900;border-block:4px solid #fff}
+#turn.A,#turnbig.A{border-color:#3b9dff}#turn.B,#turnbig.B{border-color:#ff4d4d}body.home #turn,body.home #turnbig,#turn[hidden],#turnbig[hidden]{display:none}
+.sheet em{font-style:normal;font-weight:900;padding:0 4px;margin-right:3px;color:#000;background:#3b9dff}.sheet em.B{background:#ff4d4d}#sb.pop tr{display:table-row!important}#sb.pop{max-height:92vh}
+#names span{display:flex;gap:4px}#names select{font:inherit;background:#000;color:#fff;border:1px solid #666}#members button{display:block;width:100%;margin:3px 0}#banner{inset:auto 0 6%}
+#banner{inset:auto 0 1% 0;font-size:clamp(36px,9vw,72px)}
+.plist{list-style:none;margin:0;padding:0;width:min(100%,340px)}.plist li{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;min-height:40px}#lobby{justify-content:safe center}#lobby .tabs,#wait .tabs{max-width:340px}#lobby .plist button{min-width:96px;min-height:32px;padding:2px}button.tA{border:2px solid #3d8bff!important}button.tB{border:2px solid #ff5a4d!important}
+#pbar,#keys{display:none}body.pc #pbar:not([hidden]){display:block}body.pc #keys{display:block;font-size:12px;opacity:.75;text-align:center}
+body.pc #step{position:fixed;left:50%;right:auto;bottom:18px;transform:translateX(-50%);width:min(520px,90vw);padding:10px 16px}body.pc #pad,body.pc #tip{display:none}body.pc #sval{font-size:24px;text-align:right}body.pc #stitle{font-size:15px}body.pc #dots i{width:60px}
+#pbar{width:100%;height:18px;border:2px solid #fff;cursor:pointer;touch-action:none}#pbar i{display:block;height:100%;width:0;background:#fff}
+#menu.scr .card.c3{border-top:3px solid #d9342b!important}
+#wstat{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top));transform:translateX(-50%);background:#000;border:1px solid #fff;padding:8px 16px;font-weight:900;z-index:5;white-space:nowrap}#wstat[hidden]{display:none}body.home #wstat{display:none}
+#wallend{z-index:12;background:rgba(0,0,0,.93)}#wfinal{font-size:56px;font-weight:900}
+.modesel.scr{justify-content:flex-start;align-items:center;gap:0;padding:10px 14px;background:rgba(0,0,0,.88)}
+.mh{position:static;display:flex;align-items:center;width:min(100%,640px);gap:14px;pointer-events:auto;padding:0}.mh button{min-width:0!important}.mh h2{margin:0;font-size:18px;letter-spacing:.15em}
+.modes{display:flex;gap:12px;width:min(100%,640px);margin:auto}.modes .mode{flex:1;min-width:0!important;height:min(58vh,220px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;gap:6px;padding:16px;background:#000;border:1px solid rgba(255,255,255,.55)}
+.mode small{font:400 14px "Bebas Neue",sans-serif;letter-spacing:.3em;opacity:.65}.mode b{font-size:clamp(17px,3.4vw,24px)}.mode span{font-size:12px;opacity:.75;letter-spacing:0;line-height:1.6}.modes .mode:hover:not(:disabled),.modes .mode:active{background:#fff;color:#000}
+body.pc #msg{bottom:auto;top:calc(62px + env(safe-area-inset-top))}
+#wmedal{white-space:pre-line;text-align:center}
+#wstat{border:0!important;border-radius:999px;background:rgba(0,0,0,.88)!important;padding:8px 20px;line-height:1.4;box-shadow:none;outline:0}
+.fx{position:fixed;inset:0;z-index:9;pointer-events:none;overflow:hidden}.fx i{position:absolute;top:-16px;width:9px;height:14px;animation:fall 2s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+#banner:not([hidden]){animation:slam .5s cubic-bezier(.2,1.6,.4,1)}@keyframes slam{from{transform:scale(3) rotate(-12deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.fx{display:none}#banner:not([hidden]){animation:none}}
+/* ---- 製品版デザイン ---- */
+:root{--line:rgba(255,255,255,.16);--sub:rgba(255,255,255,.55)}
+.scr h2{font-size:22px;letter-spacing:.18em;font-weight:900}
+.scr button,#step button{border:1px solid var(--line);background:rgba(14,14,14,.92);transition:background .15s,color .15s,transform .1s}
+.scr button:hover:not(:disabled),.scr button:focus-visible{border-color:#fff}
+.scr .big,#naming button,#settings .tabs button.big{background:#fff!important;color:#000!important;border-color:#fff!important}
+/* 起動画面: 左下にロゴ */
+#title.scr{align-items:flex-start;justify-content:flex-end;padding:0 0 8vh calc(6vw + env(safe-area-inset-left));background:linear-gradient(100deg,#000 0,rgba(0,0,0,.82) 38%,rgba(0,0,0,.15) 75%)}
+#title .logo{margin:0;text-align:left}#title .logo small{justify-content:flex-start}#title .logo small::after{display:none}
+#title #enter{margin-top:5vh;min-width:0;border:0;background:none!important;padding:12px 0;display:flex;align-items:center;gap:14px}#title #enter::before{content:"";width:40px;height:1px;background:#fff}
+/* ホーム: 左に番号付きメニュー、右に会場 */
+#menu.scr{justify-content:flex-start;gap:0;padding:12px calc(16px + env(safe-area-inset-right)) 14px calc(5vw + env(safe-area-inset-left));background:linear-gradient(90deg,#000 0,rgba(0,0,0,.88) 34%,rgba(0,0,0,.1) 68%)}
+#menu .topbar{width:100%}#ava{border-radius:4px;background:#fff;color:#000;border:0}.who b{font-size:15px;letter-spacing:.08em}
+#menu .topbar button{border-radius:3px!important;font-size:12px;padding:8px 16px}
+#menu .logo.mini{margin:auto 0 14px;text-align:left}#menu .logo.mini small{justify-content:flex-start}#menu .logo.mini small::after{display:none}
+#menu .cards{flex-direction:column;gap:0;width:min(100%,340px);margin:0 0 auto;justify-content:flex-start;counter-reset:m}
+#menu.scr .cards .card{counter-increment:m;flex:none;max-width:none;width:100%;height:auto;min-height:56px;display:grid;grid-template-columns:42px 1fr auto;align-items:center;text-align:left;gap:4px;padding:8px 6px;background:none!important;color:#fff!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;box-shadow:none;font-size:18px}
+#menu.scr .cards .card::before{content:"0" counter(m);font:400 18px "Bebas Neue",sans-serif;color:var(--sub);text-align:left}
+#menu.scr .cards .card small{color:inherit;opacity:.5;padding-right:8px}
+#menu.scr .cards .card:hover,#menu.scr .cards .card:active{background:#fff!important;color:#000!important}#menu.scr .cards .card:hover::before,#menu.scr .cards .card:active::before{color:#000}
+#menu.scr .cards .card[hidden]{display:none}
+/* モード選択 */
+.modesel.scr{background:linear-gradient(rgba(0,0,0,.94),rgba(0,0,0,.82))}.mh{border-bottom:1px solid var(--line);padding-bottom:8px}
+.modes .mode{border-color:var(--line);border-bottom:3px solid #fff;border-radius:2px!important;background:linear-gradient(160deg,#1a1a1a,#000 70%)!important}.modes .mode:hover:not(:disabled),.modes .mode:active{background:#fff!important}
+/* 設定・待機: 下線タブとスイッチ */
+.tabs button{background:none!important;border:0!important;border-bottom:2px solid var(--line)!important;border-radius:0!important;color:var(--sub)}
+.tabs button[aria-pressed=true]{color:#fff!important;border-bottom-color:#fff!important}
+.set label{background:none!important;border-bottom:1px solid var(--line);border-radius:0!important}
+.set input[type=checkbox],#room input[type=checkbox]{appearance:none;-webkit-appearance:none;width:40px!important;height:22px!important;border-radius:11px;background:radial-gradient(circle at 11px 50%,#fff 8px,#333 9px);margin:0;cursor:pointer}
+.set input[type=checkbox]:checked{background:radial-gradient(circle at 29px 50%,#000 8px,#fff 9px)}
+.set input[type=range]{appearance:none;-webkit-appearance:none;height:2px;background:var(--line)}.set input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff}
+.set select,.set input[maxlength]{background:#111;color:#fff;border:1px solid var(--line);border-radius:3px}
+/* 試合中のメニューと結果 */
+#drawer{background:linear-gradient(90deg,#000 300px,rgba(0,0,0,.35) 300px)}#drawer button{text-align:left;width:240px;border-width:0 0 1px;border-radius:0!important;background:none}
+#drawer .big{background:#fff!important}
+#final,#wfinal{font:400 96px/1 "Bebas Neue",Impact,sans-serif;color:#fff}#result h2,#wallend h2{color:var(--sub);font-size:14px}
+#load i{width:240px}
+@media(max-height:420px){#menu .logo.mini{margin-bottom:6px}#menu.scr .cards .card{min-height:46px}#title .logo h1{font-size:64px}}
+.scr .set input[type=range],.scr .set input[type=checkbox],#room input[type=checkbox]{border:0;padding:0}.scr .set input[type=range]{width:50%;border-radius:0}
+#tut{position:fixed;inset:0;z-index:13;pointer-events:none}#tut[hidden]{display:none}body.tut #step,body.tut #msg,body.tut #turn,body.tut #turnbig,body.tut #wstat,body.tut #menubtn,body.tut #sb{visibility:hidden}
+#tcap{position:absolute;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#fff;color:#000;font-weight:900;font-size:clamp(16px,3.4vw,24px);padding:8px 26px;white-space:nowrap}
+.tpanel{position:absolute;pointer-events:auto;right:calc(10px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));width:min(300px,46vw);background:rgba(0,0,0,.92);border:1px solid rgba(255,255,255,.3);padding:12px 14px;display:grid;gap:8px}
+.thead small{font:400 13px "Bebas Neue",sans-serif;letter-spacing:.35em;opacity:.6}.thead h2{margin:0;font-size:18px}.tpanel ul{margin:0;padding-left:16px;font-size:12px;line-height:1.6}.tpanel p{margin:0;font-size:11px;opacity:.7;border-top:1px solid rgba(255,255,255,.2);padding-top:6px}
+#tgo{background:#fff;color:#000;font-weight:900;font-size:16px;border:0;padding:10px}
+@media(orientation:portrait){.tpanel{left:10px;width:auto}}
+/* お手本: 上に四角い映像、下に解説 */
+#tut{background:#000;pointer-events:auto}body.tut canvas{left:19vw!important;top:calc(2vh + env(safe-area-inset-top))!important;width:62vw!important;height:62vh!important;z-index:14;border:2px solid #fff;pointer-events:none}
+#tcap{z-index:15;left:50%;top:auto;bottom:auto;margin-top:calc(2vh + 8px);white-space:nowrap;position:fixed;top:env(safe-area-inset-top);font-size:clamp(12px,2.4vw,18px);padding:4px 16px}
+.tpanel{left:5vw;right:5vw;bottom:calc(6px + env(safe-area-inset-bottom));width:auto;height:calc(34vh - 12px);box-sizing:border-box;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 18px;padding:6px 12px;border:0;border-top:1px solid rgba(255,255,255,.3);overflow:auto}
+.tpanel .thead h2{font-size:16px}.tpanel p{grid-column:1/3;grid-row:2;border:0;padding:0}.tpanel ul{font-size:11px}#tgo{grid-column:3;grid-row:1/3;padding:14px 22px}
+body.tut canvas{left:22vw!important;width:56vw!important;height:56vh!important}#tcap{top:calc(59vh + env(safe-area-inset-top));margin-top:0;padding:3px 16px;line-height:1.4}
+#fxc{position:fixed;inset:0;z-index:9;pointer-events:none}
+#banner{top:33%!important;bottom:auto!important;left:0;right:0;padding:6px 0;font:400 clamp(54px,13vw,120px)/1.15 "Bebas Neue",Impact,sans-serif!important;letter-spacing:.12em;color:transparent!important;text-shadow:none!important;background:linear-gradient(#fff 30%,#ffd27a 55%,#c8902f 75%,#fff0c8)!important;-webkit-background-clip:text!important;background-clip:text!important;filter:drop-shadow(0 3px 0 #000) drop-shadow(0 0 18px rgba(255,190,80,.7))}
+#banner[data-kind=low]{background:linear-gradient(#e8eef8,#7f8a9c)!important;-webkit-background-clip:text!important;background-clip:text!important;filter:drop-shadow(0 3px 0 #000)}
+#banner:not([hidden]){animation:title .8s cubic-bezier(.16,1,.3,1)}@keyframes title{from{letter-spacing:.7em;opacity:0;transform:scale(1.35)}}
+/* 長押しの選択・コピーと、拡大を止める(入力欄は除く) */
+*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:pan-x pan-y}
+input[type=text],input:not([type]),input[maxlength]{-webkit-user-select:text;user-select:text}canvas,#pad,#pbar{touch-action:none}input,select{font-size:max(16px,1em)}
+/* ---- エディトリアル調の仕上げ ---- */
+.logo small,.mode span,#tcap{font-family:"Cormorant Garamond","Zen Kaku Gothic New",serif}
+.logo small{font-style:italic;font-size:19px!important;letter-spacing:.28em!important;text-transform:none}
+.logo h1,.logo h2,#menu .logo.mini h2{font-weight:400;letter-spacing:.14em!important;line-height:.9!important}
+/* 細い額縁と縦書きの飾り */
+#title.scr{padding-bottom:11vh}
+/* メニュー: 順に現れ、白い帯が左から流れる */
+#menu.scr .cards .card{font-weight:500;letter-spacing:.14em;background:linear-gradient(#fff,#fff) 0 0/0% 100% no-repeat!important;transition:background-size .35s cubic-bezier(.7,0,.2,1),color .2s,padding .35s;animation:rise .6s cubic-bezier(.16,1,.3,1) backwards}
+#menu.scr .cards .card:hover,#menu.scr .cards .card:active,#menu.scr .cards .card:focus-visible{background-size:100% 100%!important;padding-left:16px;color:#000!important}
+#menu.scr .cards .card:nth-child(2){animation-delay:.08s}#menu.scr .cards .card:nth-child(3){animation-delay:.16s}#menu .cards .card:last-child{border-bottom:1px solid var(--line)!important}
+@keyframes rise{from{opacity:0;transform:translateX(-24px)}}
+#ava{border-radius:50%!important}#menu .topbar button{background:transparent!important;letter-spacing:.2em}
+/* モード選択: 大きな抜き文字の番号 */
+.modes{counter-reset:md}.modes .mode{counter-increment:md;position:relative;overflow:hidden;border:1px solid var(--line)!important;animation:rise .6s cubic-bezier(.16,1,.3,1) backwards}.modes .mode+.mode{animation-delay:.1s}
+/* 試合中の表示 */
+#step{border:0!important;border-top:1px solid #fff!important;border-radius:0!important;background:rgba(0,0,0,.72)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#step button{border-radius:0!important;letter-spacing:.3em}#dots i{height:1px!important}#dots i.on{height:3px!important}
+#stitle{letter-spacing:.2em}#sval{font:400 24px "Bebas Neue",sans-serif;letter-spacing:.08em}
+#menubtn{font-size:0!important;border:0!important;background:rgba(0,0,0,.6)!important;position:relative}#menubtn::before,#menubtn::after{content:"";position:absolute;left:11px;height:1px;background:#fff}#menubtn::before{top:17px;width:22px}#menubtn::after{top:26px;width:14px}
+#turn,#wstat{border-radius:0!important;border:0!important;border-bottom:1px solid #fff!important;letter-spacing:.16em;font-weight:500}
+#msg{border-left-width:1px!important;border-radius:0!important;letter-spacing:.1em}
+.sheet{border-top:2px solid #fff}.sheet th,.sheet td{border-left:0!important;border-right:0!important}
+@media(prefers-reduced-motion:reduce){#menu.scr .cards .card,.modes .mode{animation:none}}
+/* ---- STRIKE X ---- */
+.logo h1,.logo h2,.logo.mini h2,#menu .logo h2{font:italic 400 clamp(58px,14vw,128px)/.9 "Bebas Neue",Impact,sans-serif!important;letter-spacing:.03em!important;white-space:nowrap;color:#fff}
+.logo.mini h2,#menu .logo h2{font-size:clamp(42px,9vw,76px)!important}
+.logo em{display:inline-block;font-style:italic;font-size:1.34em;margin-left:.12em;vertical-align:-.04em;color:transparent;-webkit-text-stroke:2px #fff}
+.logo::after{content:"";display:block;width:100%;max-width:300px;height:3px;margin-top:8px;background:linear-gradient(90deg,#fff 62%,transparent 62% 66%,#fff 66% 72%,transparent 72%)}
+#load .logo{text-align:center}#load .logo::after,#title .logo::after{margin-left:0}#load .logo::after{margin:10px auto 0}
+/* 起動画面の枠と縦書き */
+#title.scr::before{content:"";position:absolute;inset:14px;border:1px solid transparent;pointer-events:none;background:linear-gradient(#fff,#fff) 0 0/28px 1px,linear-gradient(#fff,#fff) 0 0/1px 28px,linear-gradient(#fff,#fff) 100% 100%/28px 1px,linear-gradient(#fff,#fff) 100% 100%/1px 28px;background-repeat:no-repeat}
+#title.scr::after{content:"TEN PINS / ONE SHOT";position:absolute;right:26px;top:50%;writing-mode:vertical-rl;transform:translateY(-50%);font:400 13px "Bebas Neue",sans-serif;letter-spacing:.5em;opacity:.6}
+/* ホーム: 順に現れて、選ぶと右へ動く */
+#menu .cards .card{position:relative;transition:padding .2s,background .2s!important;animation:rise .5s cubic-bezier(.16,1,.3,1) both}
+#menu .cards .card:nth-child(2){animation-delay:.07s}#menu .cards .card:nth-child(3){animation-delay:.14s}
+#menu.scr .cards .card:hover,#menu.scr .cards .card:active{padding-left:18px}
+#menu.scr .cards .card:last-child{border-bottom:1px solid var(--line)!important}
+@keyframes rise{from{opacity:0;transform:translateX(-22px)}}
+/* モード選択: 大きな番号 */
+.modes{counter-reset:md}.modes .mode{counter-increment:md;position:relative;overflow:hidden;border-bottom-width:1px!important}
+.modes .mode::before{content:"0" counter(md);position:absolute;right:-4px;top:-14px;font:italic 400 clamp(90px,20vh,150px)/1 "Bebas Neue",Impact,sans-serif;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.3)}
+.modes .mode:hover:not(:disabled)::before,.modes .mode:active::before{-webkit-text-stroke-color:rgba(0,0,0,.3)}
+.modes .mode::after{content:"→";position:absolute;right:16px;bottom:14px;font-size:20px}
+.mh h2,#settings h2,#result h2,#lobby h2{font:italic 400 30px "Bebas Neue","Zen Kaku Gothic New",sans-serif;letter-spacing:.12em}
+@media(max-height:420px){#title .logo h1{font-size:72px!important}#menu .logo h2{font-size:42px!important}}
+@media(prefers-reduced-motion:reduce){#menu .cards .card{animation:none}}
+#title.scr::after{white-space:nowrap}.modes .mode::after{top:auto!important}.mode b{font-weight:900}
+#cpubar{display:flex;gap:8px;align-items:center;justify-content:center;width:min(100%,640px);margin-bottom:auto}#cpubar span{font-size:12px;opacity:.7}#cpubar button{min-width:80px}button[data-l][aria-pressed=true]{background:#fff;color:#000}
+body.cpu #step{visibility:hidden}#replay{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:10;background:#000;color:#fff;border:1px solid #fff;padding:10px 22px;font-weight:900}#replay[hidden]{display:none}body.home #replay,body.replaying #sb{display:none!important}
+#stats2{z-index:12;justify-content:safe center;background:rgba(0,0,0,.96);gap:8px}#stats2[hidden]{display:none}.nums{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}.nums p{display:grid;text-align:center}.nums b{font:400 36px "Bebas Neue",sans-serif}.nums small{font-size:11px;opacity:.6}#stats2 ul{list-style:none;padding:0;margin:0;width:min(100%,460px);font-size:12px}#stats2 li{border-bottom:1px solid #2a2a2a;padding:5px 0;opacity:.55}#stats2 li.got,#stats2 ul:first-of-type li{opacity:1}

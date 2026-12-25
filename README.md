@@ -1,4 +1,4 @@
-# 3D BOWLING
+# STRIKE X
 
 ```
 npm install

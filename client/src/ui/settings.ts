@@ -1,11 +1,12 @@
-export const cfg:any={vol:100,vib:true,high:true,sens:100,left:false,guide:true,wait:1,roll:true,fan:true,ui:true,banner:true,allsheet:false,bumper:false,color:0,lb:15,oil:12,light:100,amb:true};
+import {setQuality} from '../three/Scene';
+export const cfg:any={vol:100,vib:true,high:true,sens:100,left:false,guide:true,wait:1,roll:true,fan:true,ui:true,banner:true,allsheet:false,bumper:false,color:0,lb:15,oil:12,light:100,amb:true,bgm:true,bgmv:60,q:2};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('bowl-cfg')||'{}'))}catch(e){}
 Object.assign(cfg,{roll:true,fan:true,ui:true,banner:true,allsheet:false,wait:1,oil:12}); // 画面から外した項目は標準値
 export function bindSettings($:(id:string)=>any,look?:()=>void){
  const save=()=>{try{localStorage.setItem('bowl-cfg',JSON.stringify(cfg,(k,v)=>typeof v==='function'?undefined:v))}catch(e){}};
  const apply=()=>{document.body.classList.toggle('lefty',cfg.left);document.body.classList.toggle('allsheet',cfg.allsheet);if(look)look();if(cfg.setVol)cfg.setVol();
-  if(($('q').getAttribute('aria-pressed')==='true')!==cfg.high)$('q').click()};
- for(const key of ['vol','vib','high','sens','left','guide','bumper','color','lb','light','amb']){
+  setQuality(cfg.q)};
+ for(const key of ['vol','vib','q','sens','left','guide','bumper','color','lb','light','amb','bgm','bgmv']){
   const el=$('set-'+key),box=el.type==='checkbox';
   if(box)el.checked=cfg[key];else el.value=cfg[key];
   el.oninput=()=>{cfg[key]=box?el.checked:+el.value;apply();save()}}
