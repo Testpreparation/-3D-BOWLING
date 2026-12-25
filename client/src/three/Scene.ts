@@ -1,9 +1,15 @@
 import * as T from 'three';
+import { createBowlerAvatar, type AvatarMotion } from './Avatar';
 const R=new T.WebGLRenderer({antialias:true});
 R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
 document.body.prepend(R.domElement);
 export const S=new T.Scene();S.background=new T.Color(0x1a0a2e);S.fog=new T.Fog(0x2a1048,26,55);
 const cam=new T.PerspectiveCamera(40,1,.05,80);
+
+// Player avatar: original, customizable, Switch Sports-inspired stylized bowler.
+export const playerAvatar = createBowlerAvatar({ gender: 'male', hairStyle: 'short', shirt: 0 });
+S.add(playerAvatar.group);
+export const setPlayerAvatarMotion = (motion: AvatarMotion) => playerAvatar.setMotion(motion);
 
 const mat=(c,r=.6,m=0,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:r,metalness:m},o));
 function add(geo,m,x,y,z,parent:T.Object3D=S){const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.receiveShadow=true;parent.add(o);return o}
@@ -264,7 +270,7 @@ el.onwheel=e=>{zoom=clamp(zoom*(1+e.deltaY*.001),.4,1.6)};
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clock=new T.Clock(),up=new T.Vector3(0,1,0);
 R.setAnimationLoop(()=>{
- const dt=Math.min(clock.getDelta(),.05),k=calm?1:1-Math.exp(-4*dt);tick&&tick(dt);const[p,l,f]=V[v] as [number[],number[],number];
+ const dt=Math.min(clock.getDelta(),.05),k=calm?1:1-Math.exp(-4*dt);tick&&tick(dt);playerAvatar.update(dt);const[p,l,f]=V[v] as [number[],number[],number];
  if(v==='home'&&!calm)yaw=Math.sin(performance.now()*.00015)*.1;
  const to=new T.Vector3(...p).sub(new T.Vector3(...l)).applyAxisAngle(up,yaw);to.y+=pitch*to.length()*.5;to.add(new T.Vector3(...l));
  pos.lerp(to,k);look.lerp(new T.Vector3(...l),k);cam.position.copy(pos);cam.lookAt(look);
