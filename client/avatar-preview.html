@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#151923" />
+  <title>STRIKE X | アバタープレビュー</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#10141c;color:#f5f6f8;font-family:Inter,"Noto Sans JP",system-ui,sans-serif}
+    .shell{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) 310px}
+    .stage{position:relative;min-height:100vh;background:radial-gradient(ellipse at 50% 38%,#343d4b 0,#202733 43%,#111720 100%);overflow:hidden}
+    canvas{display:block;width:100%;height:100%;touch-action:none}
+    .brand{position:absolute;left:28px;top:24px;z-index:2}.brand strong{font-size:19px;letter-spacing:.2em}.brand span{display:block;color:#aeb7c4;font-size:11px;letter-spacing:.16em;margin-top:5px}
+    .hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:12px;color:#c4ccd6;background:#111923aa;border:1px solid #ffffff20;padding:9px 14px;border-radius:30px;white-space:nowrap}
+    aside{padding:24px 20px;background:#171d27;border-left:1px solid #ffffff14;overflow:auto}
+    h1{font-size:19px;margin:0 0 5px} .sub{font-size:12px;color:#9ca8b7;margin:0 0 23px}
+    .group{border-top:1px solid #ffffff18;padding:17px 0}.group h2{font-size:11px;letter-spacing:.13em;color:#9ca8b7;margin:0 0 12px}
+    label{display:block;font-size:12px;color:#d7dce3;margin:10px 0 6px}
+    select,button{font:inherit;color:#f5f6f8;background:#252e3b;border:1px solid #ffffff20;border-radius:9px;padding:10px 11px}
+    select{width:100%;font-size:13px}button{cursor:pointer;font-size:12px;transition:.15s}button:hover{background:#354254;border-color:#7e9ab9}
+    .buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.buttons.two{grid-template-columns:repeat(2,1fr)}
+    .buttons button.active{background:#d6a84f;color:#171b22;border-color:#d6a84f;font-weight:700}
+    .note{font-size:11px;line-height:1.65;color:#9ca8b7;margin:14px 0 0}
+    @media(max-width:760px){.shell{grid-template-columns:1fr;grid-template-rows:minmax(55vh,1fr) auto}.stage{min-height:55vh;height:55vh}aside{border-left:0;border-top:1px solid #ffffff14}.brand{left:16px;top:14px}.hint{bottom:12px;font-size:10px}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <main class="stage" id="stage">
+    <div class="brand"><strong>STRIKE X</strong><span>3D BOWLER AVATAR LAB</span></div>
+    <div class="hint">ドラッグ：回転　／　スクロール・ピンチ：ズーム</div>
+  </main>
+  <aside>
+    <h1>アバタープレビュー</h1>
+    <p class="sub">ゲーム本体とは独立した3Dモデル確認ページ</p>
+    <section class="group">
+      <h2>VIEW</h2>
+      <div class="buttons">
+        <button data-view="front" class="active">正面</button><button data-view="side">側面</button><button data-view="back">背面</button>
+      </div>
+    </section>
+    <section class="group">
+      <h2>CHARACTER</h2>
+      <label for="gender">体型</label><select id="gender"><option value="male">男性タイプ</option><option value="female">女性タイプ</option></select>
+      <label for="hairStyle">髪型</label><select id="hairStyle"><option value="short">ショート</option><option value="long">ロング</option><option value="spiky">スパイキー</option></select>
+      <label for="skin">肌色</label><select id="skin"><option value="0">ナチュラル</option><option value="1">ウォーム</option><option value="2">ディープ</option><option value="3">ライト</option></select>
+      <label for="hair">髪色</label><select id="hair"><option value="0">ブラック</option><option value="1">ブラウン</option><option value="2">ブロンド</option><option value="3">シルバー</option><option value="4">ワイン</option></select>
+      <label for="shirt">ウェア</label><select id="shirt"><option value="0">ブルー</option><option value="1">レッド</option><option value="2">グリーン</option><option value="3">パープル</option><option value="4">ゴールド</option><option value="5">ホワイト</option></select>
+      <label for="pants">パンツ</label><select id="pants"><option value="0">ネイビー</option><option value="1">チャコール</option><option value="2">ブルーグレー</option><option value="3">バーガンディ</option></select>
+    </section>
+    <section class="group">
+      <h2>MOTION</h2>
+      <div class="buttons two">
+        <button data-motion="idle" class="active">待機</button><button data-motion="throw">投球</button>
+        <button data-motion="celebrate">ストライク</button><button data-motion="disappointed">悔しがる</button>
+      </div>
+      <p class="note">モデルの形状・バランスを確認するための試作プレビューです。ここでの変更はゲーム本体には反映されません。</p>
+    </section>
+  </aside>
+</div>
+<script type="module" src="/src/three/avatar-preview.ts"></script>
+</body>
+</html>
